@@ -1,15 +1,20 @@
-* {
+*{
 box-sizing:border-box;
 }
 
 
-body {
+body{
 
 margin:0;
 
 min-height:100vh;
 
-background:#bfc4cc;
+background:
+linear-gradient(
+135deg,
+#0b0b0b,
+#30343b
+);
 
 
 font-family:
@@ -29,32 +34,35 @@ align-items:center;
 
 
 
-.app {
+.app{
 
 width:950px;
 
-padding:45px;
+padding:40px;
 
 
 background:
-rgba(255,255,255,0.25);
+rgba(255,255,255,0.08);
 
 
 backdrop-filter:
 blur(25px);
 
 
-border-radius:40px;
+border-radius:35px;
 
 
 box-shadow:
-0 25px 60px rgba(0,0,0,.2);
+0 25px 60px rgba(0,0,0,.5);
+
+
+color:white;
 
 }
 
 
 
-h1 {
+h1{
 
 text-align:center;
 
@@ -62,42 +70,42 @@ font-size:42px;
 
 color:#38bdf8;
 
-margin-bottom:5px;
-
 }
 
 
 
-.app > p {
+.app>p{
 
 text-align:center;
 
-color:#555;
+color:#ccc;
 
 }
 
 
 
-.converter {
+.boxes{
 
 display:flex;
 
-gap:35px;
+gap:30px;
 
-margin-top:40px;
+margin-top:30px;
 
 }
 
 
 
-.glass {
+.glass{
 
 
 flex:1;
 
+padding:30px;
+
 
 background:
-rgba(255,255,255,.75);
+rgba(255,255,255,.12);
 
 
 backdrop-filter:
@@ -107,18 +115,26 @@ blur(20px);
 border-radius:30px;
 
 
-padding:35px;
-
-
 box-shadow:
-0 10px 30px rgba(0,0,0,.12);
-
+inset 0 0 30px rgba(255,255,255,.1);
 
 }
 
 
 
-.upload-box {
+
+#dropZone{
+
+
+border:
+2px dashed #38bdf8;
+
+
+padding:25px;
+
+
+border-radius:20px;
+
 
 text-align:center;
 
@@ -126,103 +142,93 @@ text-align:center;
 
 
 
-.drop-zone {
+img{
 
+max-width:220px;
 
-border:
-3px dashed #38bdf8;
+max-height:220px;
 
+margin-top:20px;
 
-border-radius:25px;
-
-
-padding:35px;
-
+border-radius:20px;
 
 }
 
 
 
-input {
 
-margin:20px;
-
-}
+.preview-box{
 
 
+background:
+repeating-conic-gradient(
+#ddd 0% 25%,
+white 0% 50%
+)
+50% / 20px 20px;
 
-#preview {
 
-
-max-width:200px;
-
-max-height:200px;
+padding:10px;
 
 
 border-radius:20px;
 
-
-display:block;
-
-margin:auto;
-
-
 }
 
 
 
-.options-box {
+
+.settings{
+
+margin-top:30px;
 
 
 display:flex;
 
 flex-direction:column;
 
-justify-content:center;
 
+gap:15px;
 
 }
 
 
 
-select {
+select,
+input{
 
+padding:15px;
 
-padding:16px;
-
-
-border-radius:18px;
-
+border-radius:15px;
 
 border:none;
 
-
 font-size:16px;
-
-
-background:white;
-
 
 }
 
 
 
-button {
+input[type=color]{
+
+height:50px;
+
+}
 
 
-margin-top:25px;
 
+button{
 
 padding:16px;
+
+
+background:#38bdf8;
 
 
 border:none;
 
 
 border-radius:20px;
-
-
-background:#38bdf8;
 
 
 color:white;
@@ -233,12 +239,11 @@ font-size:18px;
 
 cursor:pointer;
 
-
 }
 
 
 
-button:hover {
+button:hover{
 
 background:#0ea5e9;
 
@@ -246,36 +251,57 @@ background:#0ea5e9;
 
 
 
-#download {
-
-
-margin-top:25px;
+#download{
 
 
 text-align:center;
 
 
-text-decoration:none;
-
-
-color:#0284c7;
+color:#38bdf8;
 
 
 font-weight:bold;
+
+
+text-decoration:none;
 
 
 }
 
 
 
-footer {
+#info{
 
-text-align:center;
+color:#ccc;
 
-margin-top:30px;
+}
 
-color:#555;
 
-font-size:14px;
+
+@media(max-width:700px){
+
+
+.boxes{
+
+flex-direction:column;
+
+}
+
+
+.app{
+
+width:95%;
+
+padding:20px;
+
+}
+
+
+h1{
+
+font-size:30px;
+
+}
+
 
 }

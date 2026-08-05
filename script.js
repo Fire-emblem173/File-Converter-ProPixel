@@ -1,80 +1,121 @@
 let image = null;
 
-const fileInput = document.getElementById("file");
-const preview = document.getElementById("preview");
-const drop = document.getElementById("drop");
+let fileSize = 0;
+
+
+const fileInput =
+document.getElementById("file");
+
+
+const dropZone =
+document.getElementById("dropZone");
+
+
+const originalPreview =
+document.getElementById("originalPreview");
+
+
+const resultPreview =
+document.getElementById("resultPreview");
+
+
+const info =
+document.getElementById("info");
 
 
 
-// Upload
 
-fileInput.addEventListener("change", function(e){
 
-    loadImage(e.target.files[0]);
+fileInput.addEventListener(
+"change",
+e=>{
+
+loadImage(e.target.files[0]);
 
 });
 
 
 
-// Drag & drop
-
-drop.addEventListener("dragover", function(e){
-
-    e.preventDefault();
-
-});
 
 
-drop.addEventListener("drop", function(e){
+dropZone.addEventListener(
+"dragover",
+e=>{
 
-    e.preventDefault();
-
-    loadImage(e.dataTransfer.files[0]);
+e.preventDefault();
 
 });
 
 
 
 
-// Afbeelding laden
+
+dropZone.addEventListener(
+"drop",
+e=>{
+
+e.preventDefault();
+
+
+loadImage(
+e.dataTransfer.files[0]
+);
+
+});
+
+
+
+
+
 
 function loadImage(file){
 
 
-    if(!file || !file.type.startsWith("image/")){
+if(!file)return;
 
-        alert("Please upload an image file");
 
-        return;
-
-    }
+fileSize=file.size;
 
 
 
-    let reader = new FileReader();
+let reader =
+new FileReader();
 
 
 
-    reader.onload = function(e){
+reader.onload=e=>{
 
 
-        image = new Image();
+image=new Image();
 
 
-        image.onload = function(){
 
-            preview.src = image.src;
-
-        };
+image.onload=()=>{
 
 
-        image.src = e.target.result;
+originalPreview.src=image.src;
 
 
-    };
+info.innerHTML=
+"Original: "
++image.width+
+"x"+
+image.height;
 
 
-    reader.readAsDataURL(file);
+};
+
+
+
+image.src=e.target.result;
+
+
+};
+
+
+
+reader.readAsDataURL(file);
+
 
 }
 
@@ -82,189 +123,58 @@ function loadImage(file){
 
 
 
-// Converter
 
 function convert(){
 
 
-    if(!image){
+if(!image){
 
-        alert("Upload an image first!");
+alert(
+"Upload an image first!"
+);
 
-        return;
+return;
 
-    }
+}
 
 
 
-    let option =
-    document.getElementById("format").value;
+let option =
+document.getElementById("format").value;
 
 
 
-    let size = image.width;
+let size=image.width;
 
-    let output = option;
 
+let format=option;
 
 
-    // Minecraft modes
 
-    if(option === "mc16"){
 
-        size = 16;
+if(option==="mc16"){
 
-        output = "png";
+size=16;
 
-    }
+format="png";
 
+}
 
-    if(option === "mc32"){
 
-        size = 32;
+if(option==="mc32"){
 
-        output = "png";
+size=32;
 
-    }
+format="png";
 
+}
 
-    if(option === "mc64"){
 
-        size = 64;
+if(option==="mc64"){
 
-        output = "png";
+size=64;
 
-    }
-
-
-
-
-    // Canvas maken
-
-    let canvas =
-    document.createElement("canvas");
-
-
-    let ctx =
-    canvas.getContext("2d");
-
-
-
-    canvas.width = size;
-
-    canvas.height = size;
-
-
-
-    // Minecraft pixel look
-
-    if(size <= 64){
-
-        ctx.imageSmoothingEnabled = false;
-
-    }
-
-
-
-    // JPG achtergrond
-
-    if(output === "jpeg"){
-
-        ctx.fillStyle="#ffffff";
-
-        ctx.fillRect(
-            0,
-            0,
-            size,
-            size
-        );
-
-    }
-
-
-
-    ctx.drawImage(
-        image,
-        0,
-        0,
-        size,
-        size
-    );
-
-
-
-
-
-    let data;
-
-
-
-    // SVG export
-
-    if(option === "svg"){
-
-
-        data =
-        `
-        <svg xmlns="http://www.w3.org/2000/svg"
-        width="${size}"
-        height="${size}">
-
-        <image href="${canvas.toDataURL("image/png")}"
-        width="${size}"
-        height="${size}"/>
-
-        </svg>
-        `;
-
-
-        downloadFile(
-            data,
-            "FileConverterProPixel.svg",
-            "image/svg+xml"
-        );
-
-
-        return;
-
-    }
-
-
-
-
-    // HEIC waarschuwing
-
-    if(option === "heic"){
-
-
-        alert(
-        "HEIC export needs an extra browser converter. PNG/JPG/WEBP work without it."
-        );
-
-
-        return;
-
-    }
-
-
-
-
-    let mime =
-    "image/" + output;
-
-
-
-    data =
-    canvas.toDataURL(mime);
-
-
-
-    downloadFile(
-        data,
-        "FileConverterProPixel."+output,
-        mime
-    );
-
+format="png";
 
 }
 
@@ -272,28 +182,135 @@ function convert(){
 
 
 
-// Download
-
-function downloadFile(
-data,
-name,
-type
-){
+let canvas =
+document.createElement("canvas");
 
 
-    let link =
-    document.getElementById("download");
+canvas.width=size;
+
+canvas.height=size;
 
 
 
-    link.href = data;
+let ctx =
+canvas.getContext("2d");
 
 
-    link.download = name;
+ctx.imageSmoothingEnabled=false;
 
 
-    link.innerHTML =
-    "⬇️ Download " + name;
+
+
+
+let bg =
+document.getElementById("background").value;
+
+
+
+if(bg==="white"){
+
+ctx.fillStyle="white";
+
+ctx.fillRect(0,0,size,size);
+
+}
+
+
+
+if(bg==="black"){
+
+ctx.fillStyle="black";
+
+ctx.fillRect(0,0,size,size);
+
+}
+
+
+
+if(bg==="custom"){
+
+ctx.fillStyle=
+document.getElementById("color").value;
+
+
+ctx.fillRect(0,0,size,size);
+
+}
+
+
+
+
+
+ctx.drawImage(
+image,
+0,
+0,
+size,
+size
+);
+
+
+
+
+
+let mime="image/png";
+
+
+if(format==="jpeg")
+mime="image/jpeg";
+
+
+if(format==="webp")
+mime="image/webp";
+
+
+
+
+let data =
+canvas.toDataURL(mime);
+
+
+
+resultPreview.src=data;
+
+
+
+
+info.innerHTML=
+
+"Original: "
++image.width+
+"x"+
+image.height+
+
+"<br>Converted: "
++size+
+"x"+
+size+
+
+"<br>Size: "
++Math.round(fileSize/1024)
++" KB";
+
+
+
+
+
+let download =
+document.getElementById("download");
+
+
+download.href=data;
+
+
+download.download=
+"FileConverterProPixel."+format;
+
+
+download.innerHTML=
+"⬇️ Download "
++format.toUpperCase();
+
 
 
 }
