@@ -1,77 +1,144 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PixelConvert</title>
+<title>File Converter ProPixel</title>
 
 <link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
+
 <div class="app">
 
-<h1>🖼️ PixelConvert</h1>
-<p>Free image converter</p>
+
+<h1>🖼️ File Converter ProPixel</h1>
+
+<p>
+Convert images. Fast. Free.
+</p>
 
 
-<div class="container">
+
+<div class="converter">
 
 
-<div class="glass upload">
 
-<h2>📁 Upload</h2>
+<div class="glass upload-box">
 
-<div class="drop" id="drop">
+
+<h2>📁 Upload File</h2>
+
+
+<div class="drop-zone" id="drop">
+
 
 <p>Drop your image here</p>
+
 <p>or</p>
 
-<input type="file" id="file" accept="image/*">
+
+<input 
+type="file" 
+id="file"
+accept="image/*">
+
+
 
 <img id="preview">
 
-</div>
 
 </div>
 
 
+</div>
 
-<div class="glass convert">
 
-<h2>⚡ Convert to</h2>
+
+
+
+<div class="glass options-box">
+
+
+<h2>⚡ Convert To</h2>
+
 
 
 <select id="format">
 
-<option value="png">🖼 PNG</option>
 
-<option value="jpeg">🖼 JPEG</option>
+<option value="png">
+🖼 PNG
+</option>
 
-<option value="webp">🌐 WEBP</option>
+
+<option value="jpeg">
+📷 JPG / JPEG
+</option>
+
+
+<option value="webp">
+🌐 WEBP
+</option>
+
+
+<option value="svg">
+🔷 SVG
+</option>
+
+
+<option value="heic">
+📱 HEIC
+</option>
+
+
+<option value="bmp">
+🟦 BMP
+</option>
+
+
+<option value="ico">
+🔹 ICO
+</option>
+
+
+
+<option disabled>
+────────────
+</option>
+
 
 
 <option value="mc16">
-🟩 Minecraft 16x16
+⛏ Minecraft Texture 16x16
 </option>
+
 
 <option value="mc32">
-🟦 Minecraft 32x32
+⛏ Minecraft Texture 32x32
 </option>
 
+
 <option value="mc64">
-🟪 Minecraft 64x64
+⛏ Minecraft Texture 64x64
 </option>
+
 
 
 </select>
 
 
+
 <button onclick="convert()">
-Convert
+⚡ Convert
 </button>
+
 
 
 <a id="download">
@@ -79,13 +146,24 @@ Download
 </a>
 
 
-</div>
-
 
 </div>
 
 
 </div>
+
+
+
+<footer>
+
+ File Converter ProPixel
+
+</footer>
+
+
+
+</div>
+
 
 
 <script src="script.js"></script>

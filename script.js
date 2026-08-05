@@ -1,225 +1,299 @@
 let image = null;
 
-
-const file =
-document.getElementById("file");
-
-
-const preview =
-document.getElementById("preview");
-
-
-const drop =
-document.getElementById("drop");
+const fileInput = document.getElementById("file");
+const preview = document.getElementById("preview");
+const drop = document.getElementById("drop");
 
 
 
-file.addEventListener(
-"change",
-function(e){
+// Upload
 
-loadImage(e.target.files[0]);
+fileInput.addEventListener("change", function(e){
+
+    loadImage(e.target.files[0]);
 
 });
 
 
 
-drop.addEventListener(
-"dragover",
-function(e){
+// Drag & drop
 
-e.preventDefault();
+drop.addEventListener("dragover", function(e){
+
+    e.preventDefault();
+
+});
+
+
+drop.addEventListener("drop", function(e){
+
+    e.preventDefault();
+
+    loadImage(e.dataTransfer.files[0]);
 
 });
 
 
 
-drop.addEventListener(
-"drop",
-function(e){
 
-e.preventDefault();
-
-loadImage(e.dataTransfer.files[0]);
-
-});
-
-
-
+// Afbeelding laden
 
 function loadImage(file){
 
 
-if(!file) return;
+    if(!file || !file.type.startsWith("image/")){
+
+        alert("Please upload an image file");
+
+        return;
+
+    }
 
 
 
-let reader =
-new FileReader();
+    let reader = new FileReader();
 
 
 
-reader.onload=function(e){
+    reader.onload = function(e){
 
 
-image=new Image();
+        image = new Image();
 
 
-image.onload=function(){
+        image.onload = function(){
 
-preview.src=image.src;
+            preview.src = image.src;
 
-};
-
-
-image.src=e.target.result;
+        };
 
 
-};
+        image.src = e.target.result;
 
 
-reader.readAsDataURL(file);
+    };
 
+
+    reader.readAsDataURL(file);
 
 }
 
 
 
 
+
+// Converter
 
 function convert(){
 
 
-if(!image){
+    if(!image){
 
-alert("Upload an image first!");
+        alert("Upload an image first!");
 
-return;
+        return;
+
+    }
+
+
+
+    let option =
+    document.getElementById("format").value;
+
+
+
+    let size = image.width;
+
+    let output = option;
+
+
+
+    // Minecraft modes
+
+    if(option === "mc16"){
+
+        size = 16;
+
+        output = "png";
+
+    }
+
+
+    if(option === "mc32"){
+
+        size = 32;
+
+        output = "png";
+
+    }
+
+
+    if(option === "mc64"){
+
+        size = 64;
+
+        output = "png";
+
+    }
+
+
+
+
+    // Canvas maken
+
+    let canvas =
+    document.createElement("canvas");
+
+
+    let ctx =
+    canvas.getContext("2d");
+
+
+
+    canvas.width = size;
+
+    canvas.height = size;
+
+
+
+    // Minecraft pixel look
+
+    if(size <= 64){
+
+        ctx.imageSmoothingEnabled = false;
+
+    }
+
+
+
+    // JPG achtergrond
+
+    if(output === "jpeg"){
+
+        ctx.fillStyle="#ffffff";
+
+        ctx.fillRect(
+            0,
+            0,
+            size,
+            size
+        );
+
+    }
+
+
+
+    ctx.drawImage(
+        image,
+        0,
+        0,
+        size,
+        size
+    );
+
+
+
+
+
+    let data;
+
+
+
+    // SVG export
+
+    if(option === "svg"){
+
+
+        data =
+        `
+        <svg xmlns="http://www.w3.org/2000/svg"
+        width="${size}"
+        height="${size}">
+
+        <image href="${canvas.toDataURL("image/png")}"
+        width="${size}"
+        height="${size}"/>
+
+        </svg>
+        `;
+
+
+        downloadFile(
+            data,
+            "FileConverterProPixel.svg",
+            "image/svg+xml"
+        );
+
+
+        return;
+
+    }
+
+
+
+
+    // HEIC waarschuwing
+
+    if(option === "heic"){
+
+
+        alert(
+        "HEIC export needs an extra browser converter. PNG/JPG/WEBP work without it."
+        );
+
+
+        return;
+
+    }
+
+
+
+
+    let mime =
+    "image/" + output;
+
+
+
+    data =
+    canvas.toDataURL(mime);
+
+
+
+    downloadFile(
+        data,
+        "FileConverterProPixel."+output,
+        mime
+    );
+
 
 }
 
 
 
-let option =
-document.getElementById("format").value;
 
 
+// Download
 
-let size=image.width;
+function downloadFile(
+data,
+name,
+type
+){
 
 
+    let link =
+    document.getElementById("download");
 
-let type="png";
 
 
+    link.href = data;
 
-if(option==="mc16"){
 
-size=16;
+    link.download = name;
 
-}
 
-
-
-if(option==="mc32"){
-
-size=32;
-
-}
-
-
-
-if(option==="mc64"){
-
-size=64;
-
-}
-
-
-
-if(option==="jpeg"){
-
-type="jpeg";
-
-}
-
-
-
-if(option==="webp"){
-
-type="webp";
-
-}
-
-
-
-let canvas =
-document.createElement("canvas");
-
-
-
-canvas.width=size;
-
-canvas.height=size;
-
-
-
-let ctx =
-canvas.getContext("2d");
-
-
-
-ctx.imageSmoothingEnabled=false;
-
-
-
-if(type==="jpeg"){
-
-ctx.fillStyle="white";
-
-ctx.fillRect(
-0,
-0,
-size,
-size
-);
-
-}
-
-
-
-ctx.drawImage(
-image,
-0,
-0,
-size,
-size
-);
-
-
-
-let data =
-canvas.toDataURL(
-"image/"+type
-);
-
-
-
-let download =
-document.getElementById("download");
-
-
-
-download.href=data;
-
-
-download.download =
-"PixelConvert_"+size+"x"+size+"."+type;
-
-
-
-download.innerHTML =
-"⬇️ Download image";
+    link.innerHTML =
+    "⬇️ Download " + name;
 
 
 }
